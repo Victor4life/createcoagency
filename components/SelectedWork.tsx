@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import MoreProjects from "./MoreProjects";
 
 const projects = [
   {
@@ -141,10 +142,11 @@ export default function SelectedWork() {
   }, []);
 
   return (
+    <>
     <section
       ref={sectionRef}
       id="selected-work"
-      className="relative overflow-hidden bg-[#050505] px-5 pb-28 pt-14 text-[#f5f0df] md:px-10 md:pb-26 md:pt-26 lg:px-16"
+      className="relative overflow-hidden bg-[#050505] pt-10 pb-10 px-5 text-[#f5f0df] md:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[1600px]">
 
@@ -161,7 +163,7 @@ export default function SelectedWork() {
         </div>
 
         {/* STATEMENT */}
-        <div className="grid grid-cols-1 gap-8 pb-16 pt-16 md:grid-cols-2 md:items-end md:pb-24 md:pt-20">
+        <div className="grid grid-cols-1 gap-8 pb-16 md:grid-cols-2 md:items-end md:pb-24">
         <div>
         <h2 className="mt-14 text-white/90 max-w-[1250px] text-5xl font-medium leading-[1.08] tracking-tight md:mt-20 md:text-5xl lg:text-7xl xl:text-[80px]">
           Work that{" "}
@@ -261,7 +263,12 @@ export default function SelectedWork() {
               <div className="absolute bottom-6 left-5 right-5 flex flex-col justify-between gap-8 md:bottom-10 md:left-10 md:right-10 md:flex-row md:items-end">
                 <div className="max-w-3xl">
                   <div className="mb-5 flex items-center gap-3">
-                    <span className="h-px w-8 bg-[#cc5500]" />
+                    <div className="mt-10 flex items-center gap-4 text-[10px] tracking-[0.2em] text-white/60">
+                      <span className="relative h-px w-12 overflow-hidden bg-[#cc5500]/90">
+                        <span className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-transparent via-[#fff2df]/50 to-transparent animate-[scrollGlow_2s_ease-in-out_infinite]" />
+                      </span>
+                      SCROLL TO EXPLORE
+                    </div>
                     <span className="text-[10px] font-semibold tracking-[0.2em] text-white/80 md:text-xs">
                       {project.client}
                     </span>
@@ -337,6 +344,8 @@ export default function SelectedWork() {
         </div>
 
       </div>
-    </section>
+      </section>
+      <MoreProjects />
+      </>
   );
 }
