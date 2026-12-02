@@ -183,9 +183,11 @@ export default function SelectedWork() {
             what happens when strategy meets creativity.
           </p>
 
-          <div className="mt-7 flex items-center gap-3 text-[9px] uppercase tracking-[0.2em] text-white/40">
-            <span className="h-px w-8 bg-[#cc5500]" />
-            Scroll to explore
+          <div className="mt-10 flex items-center gap-4 text-[10px] tracking-[0.2em] text-white/60">
+            <span className="relative h-px w-12 overflow-hidden bg-[#cc5500]/90">
+              <span className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-transparent via-[#fff2df]/50 to-transparent animate-[scrollGlow_2s_ease-in-out_infinite]" />
+            </span>
+            SCROLL TO EXPLORE
           </div>
           </div>
         </div>
@@ -225,7 +227,7 @@ export default function SelectedWork() {
                 style={{
                   background: `linear-gradient(115deg, rgba(204,85,0,${
                     hoveredCard === index ? "0.48" : "0.38"
-                  }) 0%, rgba(15,10,10,0.09) 60%, rgba(5,5,5,0.4) 100%)`,
+                  }) 0%, rgba(15,10,10,0.9) 60%, rgba(5,5,5,0.6) 100%)`,
                 }}
               />
 

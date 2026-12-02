@@ -117,7 +117,7 @@ export default function Process() {
         >
           {/* LEFT INTRO */}
           <div className="relative flex h-full w-[100vw] shrink-0 flex-col justify-center px-6 sm:px-10 lg:w-[38vw] lg:px-16 xl:px-20">
-            <div className="mb-10 text-xs tracking-[0.2em]">
+            <div className="mb-5 text-xs tracking-[0.2em]">
               <span className="mr-3 text-[#cc5500]">(03)</span>
               <span className="text-white/70">Process</span>
             </div>
@@ -138,7 +138,7 @@ export default function Process() {
 
             <div className="mt-10 flex items-center gap-4 text-[10px] tracking-[0.2em] text-white/60">
               <span className="relative h-px w-12 overflow-hidden bg-[#cc5500]/90">
-                <span className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-transparent via-[#fff2df]/50 to-transparent animate-[scrollGlow_3s_ease-in-out_infinite]" />
+                <span className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-transparent via-[#fff2df]/50 to-transparent animate-[scrollGlow_2s_ease-in-out_infinite]" />
               </span>
               SCROLL TO EXPLORE
             </div>
@@ -160,7 +160,7 @@ export default function Process() {
             {steps.map((step) => (
               <article
                 key={step.number}
-                className="relative flex h-[65vh] min-h-[420px] w-[75vw] max-w-[420px] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-7 transition-colors duration-500 hover:border-[#cc5500]/40 sm:p-9 lg:h-[50vh] lg:w-[380px]"
+                className="relative flex h-[55vh] min-h-[420px] w-[80vw] max-w-[420px] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-7 transition-colors duration-500 hover:border-[#cc5500]/40 sm:p-9 lg:h-[50vh] lg:w-[380px]"
               >
                 {/* CARD TOP */}
                 <div className="relative flex items-start justify-between">

@@ -3,7 +3,7 @@ export default function ProcessCTA() {
   const email = "admin@createcoagency.com";
 
   return (
-    <section className="relative overflow-hidden bg-[#050505] px-6 py-20 text-[#f5f0df] md:px-12 md:py-28 lg:px-16 lg:py-32">
+    <section className="relative overflow-hidden bg-[#050505] px-6 py-20 text-[#f5f0df] md:px-12 md:py-28 lg:px-16 lg:py-28">
       <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-16 lg:flex-row lg:items-center">
 
         {/* LEFT CONTENT */}
@@ -37,32 +37,31 @@ export default function ProcessCTA() {
         </div>
 
         {/* RIGHT CIRCULAR CTA */}
-                      <div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-white/20 bg-black/30 backdrop-blur-xl md:right-10 md:top-2 md:h-36 md:w-36">
-                        <svg
-                          viewBox="0 0 100 100"
-                          className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite]"
-                        >
-                          <defs>
-                            <path
-                              id="about-badge-circle"
-                              d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                            />
-                          </defs>
-                          <text
-                            fill="white"
-                            fontSize="8"
-                            letterSpacing="2"
-                          >
-                            <textPath href="#about-badge-circle">
-                              CREATECO • BUILT ON CREATIVITY • CC •
-                            </textPath>
-                          </text>
-                        </svg>
-
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#cc5500] text-xl text-white shadow-[0_0_30px_rgba(204,85,0,0.5)] md:h-16 md:w-16 md:text-2xl">
-                          ↗
-                        </div>
-                      </div>
+        <div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-white/20 bg-black/30 backdrop-blur-xl md:right-10 md:top-2 md:h-36 md:w-36">
+        <svg
+        viewBox="0 0 100 100"
+        className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite]"
+        >
+        <defs>
+        <path
+        id="about-badge-circle"
+         d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+        />
+        </defs>
+        <text
+        fill="white"
+        fontSize="8"
+        letterSpacing="2"
+        >
+        <textPath href="#about-badge-circle">
+        CREATECO • BUILT ON CREATIVITY • CC •
+        </textPath>
+        </text>
+        </svg>
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#cc5500] text-xl text-white shadow-[0_0_30px_rgba(204,85,0,0.5)] md:h-16 md:w-16 md:text-2xl">
+        ↗
+      </div>
+       </div>
       </div>
     </section>
   );
