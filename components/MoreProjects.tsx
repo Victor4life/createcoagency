@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import ButtonText from "@/components/ButtonText";
 
 const projects = [
   {
@@ -192,16 +193,12 @@ export default function MoreProjects() {
 
       {/* BOTTOM CTA */}
       <div className="mt-16 flex justify-center px-5 md:mt-20">
-        <a
-          href="mailto:admin@createcoagency.com?subject=Show%20me%20more%20CreateCo%20projects"
-          className="group inline-flex items-center gap-4 rounded-full bg-[#cc5500] py-2 pl-7 pr-2 text-sm font-semibold text-white transition-all duration-500 hover:bg-[#e36a16] hover:shadow-[0_0_40px_rgba(204,85,0,0.25)]"
-        >
-          View all projects
-
+        <button className="group flex items-center gap-3 rounded-full bg-[#cc5500] px-3 py-2 text-white">
+          <ButtonText text="View All Projects" />
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5f0df] text-xl text-[#cc5500] transition-transform duration-500 group-hover:rotate-45">
             ↗
           </span>
-        </a>
+        </button>
       </div>
 
     </section>
