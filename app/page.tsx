@@ -4,6 +4,7 @@ import CursorWater from "@/components/CursorWater";
 import About from "@/components/About";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
+import SelectedWork from "@/components/SelectedWork"
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <About />
       <Services />
       <Process />
+      <SelectedWork />
     </main>
   );
 }

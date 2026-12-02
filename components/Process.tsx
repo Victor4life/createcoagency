@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ProcessCTA from "./ProcessCTA";
+
 
 const steps = [
   {
@@ -98,6 +100,7 @@ export default function Process() {
 
 
   return (
+    <>
     <section
       ref={sectionRef}
       id="process"
@@ -132,10 +135,24 @@ export default function Process() {
               check-ins and zero surprises.
             </p>
 
+
             <div className="mt-10 flex items-center gap-4 text-[10px] tracking-[0.2em] text-white/60">
-              <span className="h-px w-12 bg-[#cc5500]" />
+              <span className="relative h-px w-12 overflow-hidden bg-[#cc5500]/90">
+                <span className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-transparent via-[#fff2df]/50 to-transparent animate-[scrollGlow_3s_ease-in-out_infinite]" />
+              </span>
               SCROLL TO EXPLORE
             </div>
+
+            <style>{`
+              @keyframes scrollGlow {
+                0% {
+                  transform: translateX(-100%);
+                }
+                100% {
+                  transform: translateX(100%);
+                }
+              }
+            `}</style>
           </div>
 
           {/* PROCESS CARDS */}
@@ -143,22 +160,22 @@ export default function Process() {
             {steps.map((step) => (
               <article
                 key={step.number}
-                className="relative flex h-[65vh] min-h-[420px] w-[75vw] max-w-[420px] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-7 transition-colors duration-500 hover:border-[#cc5500]/40 sm:p-9 lg:h-[72vh] lg:w-[380px]"
+                className="relative flex h-[65vh] min-h-[420px] w-[75vw] max-w-[420px] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-7 transition-colors duration-500 hover:border-[#cc5500]/40 sm:p-9 lg:h-[50vh] lg:w-[380px]"
               >
                 {/* CARD TOP */}
                 <div className="relative flex items-start justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cc5500]/40 bg-[#cc5500]/20 text-2xl text-[#ffb477] backdrop-blur-xl">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#cc5500]/40 bg-[#cc5500]/20 text-2xl text-[#ffb477] backdrop-blur-xl">
                     {step.icon}
                   </div>
 
-                  <span className="absolute right-0 top-0 font-[var(--font-heading)] text-4xl font-medium leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(204,85,0,0.45)] sm:text-9xl">
+                  <span className="absolute right-0 top-0 font-[var(--font-heading)] text-6xl font-medium leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(204,85,0,0.45)] lg:text-9xl">
                     {step.number}
                   </span>
                 </div>
 
                 {/* CARD CONTENT */}
                 <div className="relative z-10">
-                  <h3 className="font-[var(--font-heading)] text-3xl font-medium tracking-[-0.04em] sm:text-4xl">
+                  <h3 className="font-[var(--font-heading)] text-5xl font-medium tracking-[-0.04em] lg:text-6xl">
                     {step.title}
                   </h3>
 
@@ -168,7 +185,7 @@ export default function Process() {
                 </div>
 
                 {/* CARD FOOTER */}
-                <div className="relative z-10 border-t border-white/15 pt-5">
+                <div className="relative z-10 border-t border-white/15 pt-2">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="rounded-full bg-[#cc5500] px-4 py-2 text-[11px] font-medium text-black">
                       {step.timeline}
@@ -199,5 +216,7 @@ export default function Process() {
         </div>
       </div>
     </section>
+      <ProcessCTA />
+    </>
   );
 }

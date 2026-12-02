@@ -29,12 +29,12 @@ body {
 }
 
 h1,
+h2,
 h3,
 h4,
 h5,
 h6 {
   font-family: var(--font-clash), sans-serif;
-  font-weight: 500;
 }
 
 ::selection {
@@ -957,49 +957,5 @@ h6 {
   .ribbon-bottom-item {
     gap: 1.5rem;
     padding-right: 1.5rem;
-  }
-}
-
-
-/* =========================
-   HERO BACKGROUND MARQUEE
-========================= */
-.hero-marquee {
-  position: absolute;
-  bottom: -5px !important; /* pushes part of it below the hero */
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.hero-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: hero-marquee-scroll 50s linear infinite;
-  will-change: transform;
-}
-
-.hero-marquee-text {
-  font-family: var(--font-heading);
-  font-size: clamp(9rem, 17vw, 18rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 0.85;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(204, 85, 0, 0.65);
-  opacity: 0.3; /* subtle, not too strong */
-  flex-shrink: 0;
-  padding-right: 3rem;
-}
-
-@keyframes hero-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
   }
 }

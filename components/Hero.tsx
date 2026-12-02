@@ -84,13 +84,13 @@ export default function Hero() {
           </div>
 
           {/* Heading */}
-          <h1 className="mt-14 text-white/90 max-w-[1250px] text-4xl font-medium leading-[1.08] tracking-tight md:mt-20 md:text-4xl lg:text-5xl xl:text-[75px]">
+          <h1 className="text-5xl">
             We build brands
             that
             refuse to
             be
             <span className="font-normal italic text-[#cc5500]">
-ignored</span>
+           ignored</span>
           </h1>
 
           <p className="hero-description">
@@ -249,18 +249,6 @@ ignored</span>
         </div>
       </div>
       <HeroMarquee />
-      {/* HERO BRAND MARQUEE */}
-      {/* HERO BRAND MARQUEE */}
-      <div className="hero-brand-marquee">
-        <div className="hero-brand-track">
-          {[...Array(4)].map((_, index) => (
-            <div className="hero-brand-item" key={index}>
-              <span>CREATECO CREATIVE AGENCY</span>
-              <span className="hero-brand-star">✳</span>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
