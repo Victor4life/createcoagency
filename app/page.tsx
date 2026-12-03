@@ -6,6 +6,7 @@ import Services from "@/components/Services";
 import Process from "@/components/Process";
 import SelectedWork from "@/components/SelectedWork"
 import Clients from "@/components/Clients";
+import Team from "@/components/Team";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Process />
       <SelectedWork />
       <Clients />
+      <Team />
     </main>
   );
 }
