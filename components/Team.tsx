@@ -62,53 +62,56 @@ export default function Team() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
   const [flipped, setFlipped] = useState<number[]>([]);
+  const openRoleRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     const section = sectionRef.current;
     const cards = cardsRef.current.filter(Boolean);
+    const openRole = openRoleRef.current;
 
     if (!section || !cards.length) return;
 
+    const allCards = openRole ? [...cards, openRole] : cards;
+    const total = allCards.length;
+
+    gsap.registerPlugin(ScrollTrigger);
+
     const ctx = gsap.context(() => {
-      const middle = (cards.length - 1) / 2;
-
-      gsap.set(cards, {
-        xPercent: -50,
-        yPercent: -50,
-        x: 0,
-        y: -window.innerHeight,
-        rotation: 0,
-        scale: 0.9,
-        opacity: 0,
-        transformOrigin: "50% 50%",
-      });
-
       const getPositions = () => {
-        const cardWidth = Math.min(
-          170,
-          Math.max(112, window.innerWidth * 0.13)
-        );
-
+        const middle = (total - 1) / 2;
+        const cardWidth = Math.min(170, Math.max(112, window.innerWidth * 0.13));
         const gap = 12;
+
         const spacing = Math.min(
           cardWidth + gap,
-          (window.innerWidth - 40) / cards.length
+          (window.innerWidth - 40) / (total - 1)
+        );
+
+        const radius = Math.min(
+          window.innerWidth * 0.32,
+          420
         );
 
         return {
-          stack: cards.map((_, i) => ({
-            x: (i - middle) * 7,
+          stack: allCards.map((_, i) => ({
+            x: (i - middle) * 5,
             y: Math.abs(i - middle) * 3,
             rotation: (i - middle) * 2,
           })),
 
-          fan: cards.map((_, i) => ({
-            x: (i - middle) * (window.innerWidth < 768 ? 48 : 118),
-            y: Math.abs(i - middle) * (window.innerWidth < 768 ? 12 : -22),
-            rotation: (i - middle) * (window.innerWidth < 768 ? 5 : 9),
-          })),
+          // Downward-opening C formation
+          arc: allCards.map((_, i) => {
+            const angle = (-140 + (i / (total - 1)) * 280) * (Math.PI / 180);
 
-          row: cards.map((_, i) => ({
+            return {
+              x: Math.sin(angle) * radius,
+              y: -Math.cos(angle) * radius * 0.55,
+              rotation: angle * (180 / Math.PI) * 0.18,
+            };
+          }),
+
+          row: allCards.map((_, i) => ({
             x: (i - middle) * spacing,
             y: 0,
             rotation: 0,
@@ -116,68 +119,93 @@ export default function Team() {
         };
       };
 
-      const positions = getPositions();
+      // Different entrance paths for every card
+      gsap.set(allCards, {
+        left: "50%",
+        top: "50%",
+        xPercent: -50,
+        yPercent: -50,
+        x: (i) => {
+          const direction = i % 2 === 0 ? -1 : 1;
+          return direction * (window.innerWidth * (0.25 + (i % 3) * 0.12));
+        },
+        y: (i) => -window.innerHeight * (0.65 + (i % 3) * 0.15),
+        rotation: (i) => (i % 2 === 0 ? -18 : 18),
+        scale: 0.8,
+        opacity: 0,
+        transformOrigin: "50% 50%",
+      });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=2600",
-          scrub: 1.2,
+          end: "+=3200",
+          scrub: 1.3,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
-      // Stage 1: cards descend into the centre
-      tl.to(cards, {
+      // 01 — Cards fly in from different directions
+      tl.to(allCards, {
+        x: 0,
         y: 0,
-        opacity: 1,
+        rotation: 0,
         scale: 1,
-        duration: 1,
-        stagger: 0.1,
+        opacity: 1,
+        duration: 1.5,
+        stagger: {
+          each: 0.12,
+          from: "random",
+        },
         ease: "power3.out",
       });
 
-      // Stage 2: gather into a stacked deck
+      // 02 — Cards converge into a central stack
       tl.to(
-        cards,
+        allCards,
         {
-          x: (i) => positions.stack[i].x,
-          y: (i) => positions.stack[i].y,
-          rotation: (i) => positions.stack[i].rotation,
-          duration: 0.8,
-          ease: "power2.inOut",
-        },
-        "+=0.15"
-      );
-
-      // Stage 3: fan out into an arc
-      tl.to(
-        cards,
-        {
-          x: (i) => positions.fan[i].x,
-          y: (i) => positions.fan[i].y,
-          rotation: (i) => positions.fan[i].rotation,
-          duration: 1.2,
+          x: (i) => getPositions().stack[i].x,
+          y: (i) => getPositions().stack[i].y,
+          rotation: (i) => getPositions().stack[i].rotation,
+          duration: 1,
+          stagger: 0.04,
           ease: "power3.inOut",
         },
-        "+=0.1"
+        "+=0.2"
       );
 
-      // Stage 4: settle into the final row
+      // 03 — Cards spread into a downward-opening C
       tl.to(
-        cards,
+        allCards,
         {
-          x: (i) => positions.row[i].x,
-          y: (i) => positions.row[i].y,
+          x: (i) => getPositions().arc[i].x,
+          y: (i) => getPositions().arc[i].y,
+          rotation: (i) => getPositions().arc[i].rotation,
+          duration: 1.6,
+          stagger: 0.06,
+          ease: "power3.inOut",
+        },
+        "+=0.2"
+      );
+
+      // 04 — Cards settle into a perfectly straight row
+      tl.to(
+        allCards,
+        {
+          x: (i) => getPositions().row[i].x,
+          y: 0,
           rotation: 0,
-          duration: 1.2,
+          duration: 1.5,
+          stagger: 0.04,
           ease: "power3.inOut",
         },
-        "+=0.15"
+        "+=0.2"
       );
+
+      ScrollTrigger.refresh();
     }, section);
 
     return () => ctx.revert();
@@ -229,7 +257,7 @@ export default function Team() {
 
         {/* Animated cards */}
         <div className="relative flex-1">
-          <div className="absolute left-1/2 top-[55%] h-[360px] w-full -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute inset-0">
             {team.map((person, index) => {
               const isFlipped = flipped.includes(index);
 
@@ -239,7 +267,7 @@ export default function Team() {
                   ref={(el) => {
                     if (el) cardsRef.current[index] = el;
                   }}
-                  className="absolute left-1/2 top-1/2 h-[270px] w-[clamp(112px,13vw,170px)] cursor-pointer [perspective:1000px]"
+                  className="absolute left-1/2 top-1/2 h-[270px] w-[clamp(112px,13vw,170px)] cursor-pointer [perspective:1200px] will-change-transform"
                   style={{ zIndex: isFlipped ? 20 : index + 1 }}
                   onClick={() => toggleCard(index)}
                 >
@@ -325,7 +353,10 @@ export default function Team() {
             })}
 
             {/* Open roles card */}
-            <div className="absolute left-1/2 top-1/2 h-[270px] w-[clamp(112px,13vw,170px)] -translate-y-1/2 rounded-[20px] border border-dashed border-[#cc5500]/70 bg-[#cc5500]/10 p-4 backdrop-blur-sm [transform:translateX(calc(-50% + 0px))]">
+            <div
+              ref={openRoleRef}
+              className="absolute left-1/2 top-1/2 h-[270px] w-[clamp(112px,13vw,170px)] rounded-[20px] border border-dashed border-[#cc5500]/70 bg-[#cc5500]/10 p-4 backdrop-blur-sm"
+            >
               <div className="flex h-full flex-col justify-between">
                 <span className="text-xs text-[#ff9a65]">07</span>
                 <div>
