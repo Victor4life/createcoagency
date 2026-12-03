@@ -165,7 +165,7 @@ export default function Services() {
                 type="button"
                 onClick={() => setActiveService(isActive ? -1 : index)}
                 aria-expanded={isActive}
-                className="relative z-10 flex w-full flex-col gap-5 py-7 text-left sm:py-9 lg:flex-row lg:items-center lg:gap-8"
+                className="relative z-10 flex w-full flex-row gap-5 py-7 text-left sm:py-9 lg:flex-row lg:items-center lg:gap-8"
               >
                 <span className="text-xs tracking-[0.15em] text-[#cc5500]">
                   {service.number}
