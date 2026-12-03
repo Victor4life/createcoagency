@@ -160,7 +160,7 @@ export default function Process() {
             {steps.map((step) => (
               <article
                 key={step.number}
-                className="relative flex h-[45vh] min-h-[400px] w-[80vw] max-w-[420px] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-7 transition-colors duration-500 hover:border-[#cc5500]/40 sm:p-9 lg:h-[35vh] lg:w-[380px]"
+                className="relative flex h-[55vh] min-h-[430px] w-[80vw] max-w-[420px] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-7 transition-colors duration-500 hover:border-[#cc5500]/40 sm:p-9 lg:h-[40vh] lg:w-[380px]"
               >
                 {/* CARD TOP */}
                 <div className="relative flex items-start justify-between">
@@ -185,7 +185,7 @@ export default function Process() {
                 </div>
 
                 {/* CARD FOOTER */}
-                <div className="relative z-10 border-t border-white/15 pt-2">
+                <div className="relative z-10 border-t border-white/15 pt-3">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="rounded-full bg-[#cc5500] px-4 py-2 text-[11px] font-medium text-black">
                       {step.timeline}

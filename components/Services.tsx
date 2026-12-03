@@ -181,7 +181,7 @@ export default function Services() {
                   {service.title}
                 </span>
 
-                <div className="flex flex-wrap items-center gap-2 lg:mr-16">
+                <div className="flex flex-wrap items-center gap-2 lg:mr-16 hidden lg:block md:block">
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
