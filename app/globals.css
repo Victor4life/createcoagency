@@ -664,7 +664,6 @@ h6 {
 
   .hero-left {
     width: 100%;
-    display: none !important;
   }
 
   .hero-left h1 {
@@ -682,6 +681,7 @@ h6 {
 
   .hero-stamp {
     width: 130px;
+    display: none !important;
   }
 
   .hero-cards {
