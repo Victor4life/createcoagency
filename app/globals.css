@@ -603,6 +603,7 @@ h6 {
   }
 
   .hero-stamp {
+    display: none !important;
     width: 140px;
   }
 }
@@ -663,6 +664,7 @@ h6 {
 
   .hero-left {
     width: 100%;
+    display: none !important;
   }
 
   .hero-left h1 {

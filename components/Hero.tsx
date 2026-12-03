@@ -128,7 +128,7 @@ export default function Hero() {
         </div>
 
         {/* Centre stamp */}
-        <div className="hero-stamp-position">
+        <div className="hero-stamp-position hidden md:block lg:block">
           <div className="hero-stamp rounded-full border-2 border border-white/20 bg-black/30 backdrop-blur-xl">
             <svg
               viewBox="0 0 100 100"
