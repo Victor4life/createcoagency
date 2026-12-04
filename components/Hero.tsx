@@ -155,6 +155,14 @@ export default function Hero() {
           </div>
         </div>
 
+        {/* Cinematic hero portrait */}
+        <div className="hero-portrait">
+          <video autoPlay muted loop playsInline preload="auto">
+            <source src="/videos/hero-portrait.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-portrait-overlay" />
+        </div>
+
         {/* Right cards */}
         <div className="hero-cards">
           {/* Interactive impact / mission / vision card */}

@@ -305,10 +305,87 @@ h6 {
 
 
 /* ================================
+   HERO PORTRAIT VIDEO
+================================ */
+
+.hero-portrait {
+  position: absolute;
+  z-index: 2;
+  left: 57%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(180px, 18vw, 270px);
+  height: min(62vh, 520px);
+  overflow: hidden;
+  border-radius: 48% 48% 18px 18px;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.hero-portrait video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-portrait-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 5, 0.05),
+    rgba(5, 5, 5, 0.35)
+  );
+  pointer-events: none;
+}
+
+/* Keep the existing content above the video */
+.hero-left,
+.hero-cards {
+  position: relative;
+  z-index: 4;
+}
+
+/* ================================
+   MOBILE PORTRAIT
+================================ */
+
+@media (max-width: 600px) {
+  .hero-content {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-portrait {
+    position: absolute;
+    z-index: 0;
+    left: auto;
+    right: -22%;
+    top: 17rem;
+    width: 78%;
+    height: 430px;
+    transform: rotate(7deg);
+    opacity: 0.55;
+    border-radius: 48% 48% 12px 12px;
+  }
+
+  .hero-left {
+    z-index: 2;
+  }
+
+  .hero-cards {
+    z-index: 3;
+  }
+}
+
+
+/* ================================
    RIGHT SIDE CARDS
 ================================ */
 
 .hero-cards {
+ display: none;
   grid-column: 3;
   justify-self: end;
   align-self: center;
@@ -341,6 +418,7 @@ h6 {
 ================================ */
 
 .stats-card {
+    display: none;
   padding: 1.8rem;
 }
 
@@ -377,7 +455,7 @@ h6 {
 ================================ */
 
 .impact-card-wrapper {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 12px;
   width: 100%;
