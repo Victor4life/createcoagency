@@ -193,7 +193,7 @@ export default function MoreProjects() {
 
       {/* BOTTOM CTA */}
       <div className="mt-16 flex justify-center px-5 md:mt-20">
-        <button className="group flex items-center gap-3 rounded-full bg-[#cc5500] px-3 py-2 text-white">
+        <button className="group flex items-center gap-2 rounded-full bg-[#cc5500] px-3 py-3 text-white">
           <ButtonText text="View All Projects" />
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5f0df] text-xl text-[#cc5500] transition-transform duration-500 group-hover:rotate-45">
             ↗

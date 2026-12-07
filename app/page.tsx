@@ -8,6 +8,8 @@ import SelectedWork from "@/components/SelectedWork"
 import Clients from "@/components/Clients";
 import Team from "@/components/Team";
 import Journal from "@/components/Journal";
+import CTA from "@/components/CTA";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -22,6 +24,8 @@ export default function Home() {
       <Clients />
       <Team />
       <Journal />
+      <CTA />
+      <Footer />
     </main>
   );
 }

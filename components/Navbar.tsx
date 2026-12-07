@@ -37,7 +37,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-5 py-5 md:px-8 md:py-7">
+    <header className="fixed inset-x-0 top-0 z-50 px-5 py-3 md:px-8 md:py-5">
 
       {/* MENU BACKGROUND */}
       {menuOpen && (
@@ -66,7 +66,7 @@ export default function Navbar() {
                     </span>
 
                     <span
-                      className={`text-4xl font-medium tracking-tight transition-all duration-300 md:text-5xl lg:text-6xl ${
+                      className={`text-4xl font-medium tracking-tight transition-all duration-300 md:text-4xl lg:text-5xl ${
                         activeMenu === item
                           ? "translate-x-2 text-[#cc5500]"
                           : "text-white hover:translate-x-2 hover:text-[#cc5500]"
