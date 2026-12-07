@@ -34,7 +34,7 @@ export default function CTA() {
               <input
                 type="email"
                 required
-                placeholder="you@company.com"
+                placeholder="admin@createcoagency.com"
                 aria-label="Your email address"
                 className="min-w-0 flex-1 border-b border-[#f5f0df]/30 bg-transparent px-1 py-4 text-base text-[#f5f0df] outline-none placeholder:text-[#f5f0df]/60 focus:border-[#cc5500]"
               />
