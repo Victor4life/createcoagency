@@ -151,7 +151,7 @@ export default function MoreProjects() {
     ));
 
   return (
-    <section className="relative overflow-hidden bg-[#050505] pb-28 pt-20 text-[#f5f0df] md:pb-36 md:pt-28">
+    <section className="relative overflow-hidden bg-[#050505] pb-28 pt-20 text-[#f5f0df] md:pb-40 md:pt-28">
 
       {/* TOP BAR */}
       <div className="mx-auto mb-12 flex max-w-[1600px] items-center justify-between px-5 md:mb-16 md:px-10 lg:px-16">

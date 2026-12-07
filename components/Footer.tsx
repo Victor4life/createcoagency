@@ -18,7 +18,6 @@ export default function Footer() {
       );
     };
 
-    updateTime();
     const interval = setInterval(updateTime, 1000);
 
     return () => clearInterval(interval);
@@ -137,22 +136,24 @@ export default function Footer() {
         </div>
 
         {/* Large brand wordmark */}
-        <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden border-b border-white/20 py-10 md:min-h-[300px]">
+        <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden border-b border-white/20 py-4 md:min-h-[200px]">
 
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(204,85,0,0.19),transparent_65%)]" />
 
-          <h2 className="relative select-none text-[19vw] font-semibold leading-none tracking-[-0.09em] text-transparent [background:linear-gradient(180deg,#f5f0df_5%,#cc5500_65%,#8c2e08_100%)] bg-clip-text md:text-[18vw]">
-            CREATECO<span className="ml-1 align-top text-[2vw] tracking-normal text-[#cc5500]">®</span>
+          <h2 className="relative z-10 whitespace-nowrap select-none bg-gradient-to-b from-[#f5f0df] via-[#cc5500] to-[#8c2e08] bg-clip-text text-center text-[5vw] font-semibold leading-none tracking-[-0.09em] text-transparent md:text-[8vw]">
+            CREATECO
+            <span className="ml-1 align-top text-[2vw] tracking-normal text-[#cc5500]">
+              ®
+            </span>
           </h2>
-
         </div>
 
         {/* Bottom bar */}
         <div className="flex flex-col items-start justify-between gap-7 pt-7 text-xs text-[#f5f0df]/55 md:flex-row md:items-center">
 
-          {/*<p>
-            © {new Date().getFullYear()} CreateCo Agency. Crafted with intention.
-          </p>*/}
+          <p>
+            © 2026 CreateCo Agency. Crafted with intention.
+          </p>
 
           <div className="flex flex-wrap items-center gap-6">
             <a href="/privacy" className="transition-colors hover:text-[#cc5500]">
