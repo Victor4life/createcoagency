@@ -165,7 +165,7 @@ export default function SelectedWork() {
         {/* STATEMENT */}
         <div className="grid grid-cols-1 gap-8 pb-16 md:grid-cols-2 md:items-end md:pb-24">
         <div>
-        <h2 className="mt-14 text-white/90 max-w-[1250px] text-4xl font-medium leading-[1.08] tracking-tight md:mt-20 md:text-5xl lg:text-7xl xl:text-[80px]">
+        <h2 className="mt-14 text-white/90 max-w-[1250px] text-4xl font-medium leading-[1.08] tracking-tight md:mt-20 md:text-5xl lg:text-6xl xl:text-[70px]">
           Work that{" "}
           <span className="font-normal italic text-[#cc5500]">
             moves
@@ -274,7 +274,7 @@ export default function SelectedWork() {
                     </span>
                   </div>
 
-                  <h3 className="font-[var(--font-clash)] text-4xl font-medium leading-[0.9] tracking-[-0.06em] text-white md:text-6xl lg:text-7xl">
+                  <h3 className="font-[var(--font-clash)] text-4xl font-medium leading-[0.9] tracking-[-0.06em] text-white md:text-5xl lg:text-5xl">
                     {project.title}
                     <span className="mt-1 block font-serif font-normal italic text-[#ff9860]">
                       {project.italic}

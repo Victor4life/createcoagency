@@ -122,7 +122,7 @@ export default function Process() {
               <span className="text-white/70">Process</span>
             </div>
 
-            <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.9] tracking-[-0.06em] sm:text-4xl lg:text-[clamp(3rem,6vw,7rem)]">
+            <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.9] tracking-[-0.06em] sm:text-4xl lg:text-[clamp(3rem,6vw,6rem)]">
               How we
               <br />
               <span className="font-serif font-normal italic text-[#cc5500]">

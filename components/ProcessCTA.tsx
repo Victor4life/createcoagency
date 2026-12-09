@@ -15,7 +15,7 @@ export default function ProcessCTA() {
           </p>
 
           {/* Main heading */}
-          <h2 className="font-[var(--font-clash)] text-5xl font-bold leading-[0.95] tracking-[-0.065em] md:text-7xl lg:text-[clamp(4rem,9vw,9rem)]">
+          <h2 className="font-[var(--font-clash)] text-5xl font-bold leading-[0.95] tracking-[-0.065em] md:text-6xl lg:text-[clamp(4rem,7vw,7rem)]">
             Lets make it
 
             <span className="mt-2 block font-serif font-normal italic tracking-[-0.045em] text-[#cc5500]">

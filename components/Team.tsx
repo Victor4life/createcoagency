@@ -254,7 +254,7 @@ export default function Team() {
         </div>
 
         <div className="mt-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
+          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-6xl xl:text-[70px]">
             Meet the team <br />
             <span className="font-serif font-normal italic text-[#cc5500]">
               members

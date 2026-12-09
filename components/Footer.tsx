@@ -140,9 +140,9 @@ export default function Footer() {
 
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(204,85,0,0.19),transparent_65%)]" />
 
-          <h2 className="relative z-10 whitespace-nowrap select-none bg-gradient-to-b from-[#f5f0df] via-[#cc5500] to-[#8c2e08] bg-clip-text text-center text-[9vw] font-extrabold leading-none tracking-[-0.09em] text-transparent md:text-[10vw]">
+          <h2 className="relative z-10 whitespace-nowrap select-none bg-gradient-to-b from-[#f5f0df] via-[#cc5500] to-[#8c2e08] bg-clip-text text-center text-[9vw] font-extrabold leading-none tracking-[-0.09em] text-transparent drop-shadow-[0_0_12px_rgba(204,85,0,0.22)] md:text-[10vw]">
             CREATECO
-            <span className="ml-1 align-top text-[2vw] tracking-normal text-[#cc5500]">
+            <span className="ml-1 align-top text-[2vw] tracking-normal text-[#cc5500] drop-shadow-[0_0_8px_rgba(204,85,0,0.4)]">
               ®
             </span>
           </h2>

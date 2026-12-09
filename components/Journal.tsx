@@ -94,7 +94,7 @@ export default function Journal() {
 
       {/* Heading */}
       <div className="flex flex-col gap-8 pb-12 pt-12 md:pb-16 md:pt-16">
-          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
+          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-6xl xl:text-[70px]">
             Notes from the{" "}
             <span className="font-serif font-normal italic text-[#cc5500]">
               House
@@ -187,7 +187,7 @@ export default function Journal() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cc5500]/50 bg-[#cc5500]/15 text-xs text-[#ff9a65]">
                 AD
               </div>
-              <span className="text-xs font-medium">ADMIN</span>
+              <span className="text-xs font-medium">AD</span>
             </div>
 
             <a
@@ -231,7 +231,7 @@ export default function Journal() {
                   {article.category}
                 </span>
 
-                <h3 className="mt-2 text-base font-medium leading-snug tracking-[-0.025em] transition-colors duration-300 group-hover:text-[#ff9a65] md:text-xl">
+                <h3 className="mt-2 text-base font-medium leading-snug tracking-[-0.025em] transition-colors duration-300 group-hover:text-[#ff9a65] md:text-lg">
                   {article.title}
                 </h3>
 

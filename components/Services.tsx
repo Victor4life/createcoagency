@@ -85,7 +85,7 @@ export default function Services() {
 
       {/* INTRO */}
       <div className="grid gap-12 py-20 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
-        <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
+        <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-6xl xl:text-[70px]">
           Everything your brand
           <br />
           needs to{" "}
@@ -174,8 +174,8 @@ export default function Services() {
                 <span
                   className={`flex-1 font-[var(--font-heading)] tracking-[-0.04em] transition-all duration-500 ${
                     isActive
-                      ? "font-serif text-4xl italic font-normal text-[#ffb45e] sm:text-4xl md:text-4xl lg:text-5xl"
-                      : "text-3xl text-[#f5f0e8] sm:text-4xl md:text-4xl lg:text-5xl"
+                      ? "font-serif text-4xl italic font-normal text-[#ffb45e] sm:text-3xl md:text-4xl lg:text-4xl"
+                      : "text-3xl text-[#f5f0e8] sm:text-3xl md:text-4xl lg:text-4xl"
                   }`}
                 >
                   {service.title}

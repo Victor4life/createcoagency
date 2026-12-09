@@ -43,7 +43,7 @@ export default function Clients() {
 
         {/* INTRO */}
         <div className="mb-16 mt-14 flex flex-col justify-between gap-10 lg:mb-20 lg:mt-20 lg:flex-row lg:items-center">
-          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
+          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-6xl xl:text-[70px]">
             Everything your brand
             <br />
             needs to{" "}
