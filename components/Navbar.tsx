@@ -1,12 +1,42 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ButtonText from "@/components/ButtonText";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState("Services");
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const previousScrollY = lastScrollY.current;
+
+      // Always show navbar at the top
+      if (currentScrollY <= 50) {
+        setIsVisible(true);
+      }
+      // Scrolling down: hide
+      else if (currentScrollY > previousScrollY + 5) {
+        setIsVisible(false);
+      }
+      // Scrolling up: show
+      else if (currentScrollY < previousScrollY - 5) {
+        setIsVisible(true);
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const menuItems = [
     "Home",
@@ -37,7 +67,13 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-5 py-3 md:px-8 md:py-5">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 px-5 py-3 md:px-8 md:py-5 transition-transform duration-500 ease-in-out ${
+        isVisible || menuOpen
+          ? "translate-y-0"
+          : "-translate-y-full"
+      }`}
+    >
 
       {/* MENU BACKGROUND */}
       {menuOpen && (

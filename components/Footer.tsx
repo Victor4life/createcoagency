@@ -136,11 +136,11 @@ export default function Footer() {
         </div>
 
         {/* Large brand wordmark */}
-        <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden border-b border-white/20 py-4 md:min-h-[200px]">
+        <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden border-b border-white/20 py-3 md:min-h-[200px]">
 
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(204,85,0,0.19),transparent_65%)]" />
 
-          <h2 className="relative z-10 whitespace-nowrap select-none bg-gradient-to-b from-[#f5f0df] via-[#cc5500] to-[#8c2e08] bg-clip-text text-center text-[5vw] font-semibold leading-none tracking-[-0.09em] text-transparent md:text-[8vw]">
+          <h2 className="relative z-10 whitespace-nowrap select-none bg-gradient-to-b from-[#f5f0df] via-[#cc5500] to-[#8c2e08] bg-clip-text text-center text-[7vw] font-semibold leading-none tracking-[-0.09em] text-transparent md:text-[10vw]">
             CREATECO
             <span className="ml-1 align-top text-[2vw] tracking-normal text-[#cc5500]">
               ®

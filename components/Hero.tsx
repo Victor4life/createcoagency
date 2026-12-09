@@ -84,14 +84,12 @@ export default function Hero() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-5xl">
-            We build brands
-            that
-            refuse to
-            be
+          <h2 className="text-white/90 text-6xl font-medium leading-[1.06] tracking-tight md:text-5xl lg:text-6xl">
+            WE BUILD BRANDS THAT REFUSE TO BE {" "}
             <span className="font-normal italic text-[#cc5500]">
-           ignored</span>
-          </h1>
+              IGNORED
+            </span>
+          </h2>
 
           <p className="hero-description">
             An independent design & technology studio. We shape identities, products and immersive web experiences for founders who would rather be remembered than blend in.          </p>

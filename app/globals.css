@@ -175,7 +175,7 @@ h6 {
 
 .hero-description {
   max-width: 420px;
-  margin-top: 2rem;
+  margin-top: 1px !important;
   font-size: 14px;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.72);
@@ -191,7 +191,7 @@ h6 {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem !important;
 }
 
 .hero-button {
@@ -428,8 +428,9 @@ h6 {
 }
 
 .stats-card h2 {
+    color: rgba(255, 255, 255, 0.9);
   font-family: var(--font-clash), sans-serif;
-  font-size: clamp(3.5rem, 5vw, 5rem);
+  font-size: clamp(3.2rem, 5vw, 4rem);
   font-weight: 500;
   line-height: 1;
   margin: 1.2rem 0 0.8rem;
@@ -581,7 +582,7 @@ h6 {
   display: flex;
   align-items: center;
   gap: 1.2rem;
-  margin-top: 3rem;
+  margin-top: 1.8rem;
 }
 
 .social-avatars {

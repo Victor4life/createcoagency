@@ -4,7 +4,7 @@ export default function HeroMarquee() {
   const items = Array.from({ length: 4 });
 
   return (
-    <div className="absolute -bottom-2 lg:-bottom-8 left-0 z-0 w-full overflow-hidden py-2">
+    <div className="absolute -bottom-5 lg:-bottom-8 left-0 z-0 w-full overflow-hidden py-2">
       <style>{`
         @keyframes createco-marquee {
           from { transform: translateX(0); }
@@ -29,7 +29,7 @@ export default function HeroMarquee() {
                 className="flex shrink-0 items-center gap-8 px-5 md:gap-12 md:px-8"
               >
                 <span
-                  className="whitespace-nowrap font-[var(--font-clash)] text-5xl font-light uppercase tracking-[0.12em] text-transparent md:text-8xl lg:text-9xl"
+                  className="whitespace-nowrap font-[var(--font-clash)] text-8xl font-extrabold uppercase tracking-[0.12em] text-transparent md:text-8xl lg:text-9xl"
                   style={{
                     WebkitTextStroke: "1px #ffffff",
                   }}
