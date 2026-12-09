@@ -94,7 +94,7 @@ export default function Journal() {
 
       {/* Heading */}
       <div className="flex flex-col gap-8 pb-12 pt-12 md:pb-16 md:pt-16">
-          <h2 className="font-[var(--font-heading)] text-5xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
+          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
             Notes from the{" "}
             <span className="font-serif font-normal italic text-[#cc5500]">
               House

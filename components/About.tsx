@@ -24,7 +24,7 @@ export default function About() {
         </div>
 
         {/* STATEMENT */}
-        <h2 className="mt-14 text-white/90 max-w-[1250px] text-5xl font-medium leading-[1.08] tracking-tight md:mt-20 md:text-5xl lg:text-7xl xl:text-[80px]">
+        <h2 className="mt-14 text-white/90 max-w-[1250px] text-4xl font-medium leading-[1.08] tracking-tight md:mt-20 md:text-5xl lg:text-7xl xl:text-[80px]">
           We are a{" "}
           <span className="font-normal italic text-[#cc5500]">
             Growing, ambitious

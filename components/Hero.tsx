@@ -84,7 +84,7 @@ export default function Hero() {
           </div>
 
           {/* Heading */}
-          <h2 className="text-white/90 text-6xl font-medium leading-[1.06] tracking-tight md:text-5xl lg:text-6xl">
+          <h2 className="text-white/90 text-5xl font-medium leading-[1.06] tracking-tight md:text-5xl lg:text-6xl">
             WE BUILD BRANDS THAT REFUSE TO BE {" "}
             <span className="font-normal italic text-[#cc5500]">
               IGNORED

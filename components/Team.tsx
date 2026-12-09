@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -63,6 +64,11 @@ export default function Team() {
   const cardsRef = useRef<HTMLDivElement[]>([]);
   const [flipped, setFlipped] = useState<number[]>([]);
   const openRoleRef = useRef<HTMLDivElement>(null);
+  const [showFlipCursor, setShowFlipCursor] = useState(false);
+  const [flipCursorPosition, setFlipCursorPosition] = useState({
+    x: 0,
+    y: 0,
+  });
 
 
   useEffect(() => {
@@ -211,6 +217,13 @@ export default function Team() {
     return () => ctx.revert();
   }, []);
 
+  const handleTeamMouseMove = (event: ReactMouseEvent<HTMLDivElement>) => {
+    setFlipCursorPosition({
+      x: event.clientX,
+      y: event.clientY,
+    });
+  };
+
   const toggleCard = (index: number) => {
     setFlipped((current) =>
       current.includes(index)
@@ -241,7 +254,7 @@ export default function Team() {
         </div>
 
         <div className="mt-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="font-[var(--font-heading)] text-5xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
+          <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
             Meet the team <br />
             <span className="font-serif font-normal italic text-[#cc5500]">
               members
@@ -355,8 +368,10 @@ export default function Team() {
             {/* Open roles card */}
             <div
               ref={openRoleRef}
-              className="absolute left-1/2 top-1/2 h-[270px] w-[clamp(112px,13vw,170px)] rounded-[20px] border border-dashed border-[#cc5500]/70 bg-[#cc5500]/10 p-4 backdrop-blur-sm"
-            >
+              className="absolute left-1/2 top-1/2 h-[270px] w-[clamp(112px,13vw,170px)] cursor-none [perspective:1200px] will-change-transform"
+              onMouseEnter={() => setShowFlipCursor(true)}
+              onMouseMove={handleTeamMouseMove}
+              onMouseLeave={() => setShowFlipCursor(false)}            >
               <div className="flex h-full flex-col justify-between">
                 <span className="text-xs text-[#ff9a65]">07</span>
                 <div>
@@ -382,6 +397,21 @@ export default function Team() {
           <span>INDEPENDENT MINDS. COLLECTIVE IMPACT.</span>
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
+      </div>
+      {/* FLIP cursor */}
+      <div
+        className={`pointer-events-none fixed left-0 top-0 z-[100] hidden h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#ff9a65]/60 bg-[#cc5500]/85 text-[10px] font-semibold tracking-[0.2em] text-[#f5f0df] shadow-[0_8px_35px_rgba(204,85,0,0.3)] backdrop-blur-md transition-[opacity,transform] duration-300 md:flex ${
+          showFlipCursor ? "scale-100 opacity-100" : "scale-75 opacity-0"
+        }`}
+        style={{
+          left: flipCursorPosition.x,
+          top: flipCursorPosition.y,
+        }}
+      >
+        <span className="flex flex-col items-center gap-1">
+          <span>FLIP</span>
+          <span className="text-sm text-[#ffb18a]">↗</span>
+        </span>
       </div>
     </section>
   );

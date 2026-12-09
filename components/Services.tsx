@@ -85,7 +85,7 @@ export default function Services() {
 
       {/* INTRO */}
       <div className="grid gap-12 py-20 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
-        <h2 className="font-[var(--font-heading)] text-5xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
+        <h2 className="font-[var(--font-heading)] text-4xl font-medium leading-[0.95] tracking-[-0.055em] sm:text-5xl  md:text-5xl lg:text-7xl xl:text-[80px]">
           Everything your brand
           <br />
           needs to{" "}
