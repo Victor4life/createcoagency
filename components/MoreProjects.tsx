@@ -1,9 +1,10 @@
 
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import ButtonText from "@/components/ButtonText";
+
 
 const projects = [
   {
@@ -56,15 +57,30 @@ const projects = [
   },
 ];
 
+
 export default function MoreProjects() {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
+
+  const [progress, setProgress] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
+  const [showCursor, setShowCursor] = useState(false);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
     const getHalfWidth = () => scroller.scrollWidth / 2;
+
+    const updateProgress = () => {
+      const halfWidth = getHalfWidth();
+      if (!halfWidth) return;
+
+      const current = scroller.scrollLeft % halfWidth;
+      setProgress(Math.min(100, (current / halfWidth) * 100));
+    };
 
     const tween = gsap.to(scroller, {
       scrollLeft: getHalfWidth,
@@ -74,18 +90,22 @@ export default function MoreProjects() {
       onRepeat: () => {
         scroller.scrollLeft = 0;
       },
+      onUpdate: updateProgress,
     });
 
     tweenRef.current = tween;
 
     const handleResize = () => {
       tween.invalidate();
+      updateProgress();
     };
 
+    scroller.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", handleResize);
 
     return () => {
       tween.kill();
+      scroller.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", handleResize);
     };
   }, []);
@@ -95,14 +115,93 @@ export default function MoreProjects() {
   };
 
   const resumeFlow = () => {
-    const tween = tweenRef.current;
+    if (!dragRef.current.active) {
+      tweenRef.current?.play();
+    }
+  };
+
+  const moveProjects = (direction: number) => {
     const scroller = scrollerRef.current;
+    const tween = tweenRef.current;
 
-    if (!tween || !scroller) return;
+    if (!scroller) return;
 
-    // Continue smoothly from the current scroll position.
-    tween.invalidate();
-    tween.restart();
+    tween?.pause();
+
+    const card = scroller.querySelector("article");
+    const gap = 24;
+    const distance = card
+      ? card.getBoundingClientRect().width + gap
+      : 300;
+
+    const halfWidth = scroller.scrollWidth / 2;
+    const current = scroller.scrollLeft;
+
+    let target = current + direction * distance;
+
+    if (target < 0) {
+      target = halfWidth + target;
+    }
+
+    if (target >= halfWidth) {
+      target -= halfWidth;
+    }
+
+    gsap.to(scroller, {
+      scrollLeft: target,
+      duration: 0.7,
+      ease: "power3.out",
+      overwrite: true,
+      onUpdate: () => {
+        const position = scroller.scrollLeft % halfWidth;
+        setProgress((position / halfWidth) * 100);
+      },
+      onComplete: () => {
+        tween?.invalidate().restart();
+      },
+    });
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      scrollLeft: scroller.scrollLeft,
+    };
+
+    setIsDragging(true);
+    pauseFlow();
+    scroller.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const rect = scroller.getBoundingClientRect();
+
+    if (e.pointerType === "mouse") {
+      setCursorPosition({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      });
+    }
+
+    if (!dragRef.current.active) return;
+
+    const distance = e.clientX - dragRef.current.startX;
+    scroller.scrollLeft = dragRef.current.scrollLeft - distance;
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current.active = false;
+    setIsDragging(false);
+    resumeFlow();
   };
 
   const renderCards = (copy = false) =>
@@ -111,33 +210,27 @@ export default function MoreProjects() {
         key={`${copy ? "copy-" : ""}${project.name}`}
         className="group w-[235px] shrink-0 cursor-pointer md:w-[275px]"
       >
-        {/* IMAGE */}
         <div className="relative h-[300px] overflow-hidden rounded-[18px] border border-white/10 bg-[#17110e] transition-all duration-700 ease-out group-hover:rounded-t-[50%] group-hover:rounded-b-[14px] md:h-[360px]">
           <img
             src={project.image}
             alt={`${project.name} project`}
             draggable={false}
-            className="h-full w-full object-cover transition-all duration-1000 ease-out group-hover:scale-110 group-hover:saturate-100 saturate-[0.7]"
+            className="h-full w-full object-cover saturate-[0.7] transition-all duration-1000 ease-out group-hover:scale-110 group-hover:saturate-100"
           />
 
-          {/* ORANGE IMAGE TREATMENT */}
           <div className="absolute inset-0 bg-gradient-to-br from-[#cc5500]/45 via-transparent to-black/45 opacity-80 transition-opacity duration-700 group-hover:opacity-30" />
 
-          {/* HOVER LIGHT */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
 
-          {/* HOVER INDICATOR */}
           <div className="absolute bottom-5 right-5 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full border border-white/50 bg-[#cc5500] text-xl text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             ↗
           </div>
 
-          {/* NUMBER */}
           <span className="absolute left-5 top-5 text-xs font-medium tracking-wider text-white">
             {String(index + 1).padStart(2, "0")} / 08
           </span>
         </div>
 
-        {/* PROJECT DETAILS */}
         <div className="mt-5 flex items-center justify-between gap-3">
           <h3 className="font-[var(--font-clash)] text-lg font-semibold tracking-tight text-[#f5f0df] transition-colors duration-300 group-hover:text-[#cc5500]">
             {project.name}
@@ -149,7 +242,6 @@ export default function MoreProjects() {
         </div>
       </article>
     ));
-
   return (
     <section className="relative overflow-hidden bg-[#050505] pb-28 pt-20 text-[#f5f0df] md:pb-40 md:pt-28">
 
@@ -172,23 +264,97 @@ export default function MoreProjects() {
         </div>
       </div>
 
+
       {/* HORIZONTAL PROJECT FLOW */}
       <div
         ref={scrollerRef}
-        onMouseEnter={pauseFlow}
-        onMouseLeave={resumeFlow}
-        onPointerDown={pauseFlow}
-        onPointerUp={resumeFlow}
-        onPointerCancel={resumeFlow}
-        className="flex cursor-grab gap-5 overflow-x-auto px-5 pb-5 active:cursor-grabbing md:gap-6 md:px-10 lg:px-16"
+        onMouseEnter={() => {
+          pauseFlow();
+          setShowCursor(true);
+        }}
+        onMouseLeave={() => {
+          setShowCursor(false);
+          handlePointerUp();
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className={`relative flex gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 pb-5 md:gap-6 md:px-10 lg:px-16 ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
         style={{
           scrollbarWidth: "none",
           msOverflowStyle: "none",
           WebkitOverflowScrolling: "touch",
+          touchAction: "pan-x",
         }}
       >
         {renderCards()}
         {renderCards(true)}
+
+        {/* CUSTOM DRAG CURSOR */}
+        <div
+          className={`pointer-events-none absolute z-20 hidden h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#cc5500]/70 bg-[#cc5500]/90 text-[9px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_0_35px_rgba(204,85,0,0.3)] backdrop-blur-md transition-opacity duration-200 md:flex ${
+            showCursor ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            left: cursorPosition.x,
+            top: cursorPosition.y,
+          }}
+        >
+          {isDragging ? "Dragging" : "Drag"}
+          <span className="ml-1 text-sm">↔</span>
+        </div>
+      </div>
+
+      {/* NAVIGATION + PROGRESS */}
+      <div className="mx-auto mt-8 flex max-w-[1600px] items-center gap-6 px-5 md:px-10 lg:px-16">
+
+        {/* PREVIOUS / NEXT */}
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            onClick={() => moveProjects(-1)}
+            aria-label="Previous projects"
+            className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-lg text-white/70 transition-all duration-300 hover:border-[#cc5500] hover:bg-[#cc5500] hover:text-white"
+          >
+            <span className="transition-transform duration-300 group-hover:-translate-x-1">
+              ←
+            </span>
+          </button>
+
+          <button
+            onClick={() => moveProjects(1)}
+            aria-label="Next projects"
+            className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-lg text-white/70 transition-all duration-300 hover:border-[#cc5500] hover:bg-[#cc5500] hover:text-white"
+          >
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </button>
+        </div>
+
+        {/* MODERN PROGRESS INDICATOR */}
+        <div className="flex flex-1 items-center gap-4">
+          <span className="text-[10px] font-semibold tracking-widest text-[#cc5500]">
+            01
+          </span>
+
+          <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-white/10">
+            <div
+              className="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-[#8c2e08] via-[#cc5500] to-[#f5a06a] shadow-[0_0_12px_rgba(204,85,0,0.7)]"
+              style={{ width: `${Math.max(progress, 2)}%` }}
+            />
+          </div>
+
+          <span className="text-[10px] font-semibold tracking-widest text-white/40">
+            08
+          </span>
+        </div>
+
+        <span className="hidden text-[9px] uppercase tracking-[0.2em] text-white/35 sm:block">
+          Explore the collection
+        </span>
       </div>
 
       {/* BOTTOM CTA */}
