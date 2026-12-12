@@ -336,8 +336,13 @@ export default function MoreProjects() {
 
         {/* MODERN PROGRESS INDICATOR */}
         <div className="flex flex-1 items-center gap-4">
-          <span className="text-[10px] font-semibold tracking-widest text-[#cc5500]">
-            01
+          <span className="text-[10px] font-semibold tracking-widest text-[#cc5500] tabular-nums">
+            {String(
+              Math.min(
+                8,
+                Math.max(1, Math.ceil((progress / 100) * 8))
+              )
+            ).padStart(2, "0")}
           </span>
 
           <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-white/10">
@@ -347,11 +352,10 @@ export default function MoreProjects() {
             />
           </div>
 
-          <span className="text-[10px] font-semibold tracking-widest text-white/40">
+          <span className="text-[10px] font-semibold tracking-widest text-white/40 tabular-nums">
             08
           </span>
         </div>
-
         <span className="hidden text-[9px] uppercase tracking-[0.2em] text-white/35 sm:block">
           Explore the collection
         </span>
@@ -359,7 +363,7 @@ export default function MoreProjects() {
 
       {/* BOTTOM CTA */}
       <div className="mt-16 flex justify-center px-5 md:mt-20">
-        <button className="group flex items-center gap-2 rounded-full bg-[#cc5500] px-3 py-4 text-white">
+        <button className="group flex items-center gap-2 rounded-full bg-[#cc5500] px-2 py-2 text-white">
           <ButtonText text="View All Projects" className="font-semibold"/>
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5f0df] text-xl text-[#cc5500] transition-transform duration-500 group-hover:rotate-45">
             ↗

@@ -187,7 +187,7 @@ export default function Journal() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cc5500]/50 bg-[#cc5500]/15 text-xs text-[#ff9a65]">
                 AD
               </div>
-              <span className="text-xs font-medium">AD</span>
+              <span className="text-xs font-medium">ADMIN</span>
             </div>
 
             <a
