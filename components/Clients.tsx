@@ -128,7 +128,7 @@ export default function Clients() {
           <span className="h-px flex-1 bg-white/10" />
 
           <p className="text-[9px] uppercase tracking-[0.2em] text-[#cc5500] md:text-[10px]">
-            05 / 05
+            08 / 08
           </p>
         </div>
       </div>

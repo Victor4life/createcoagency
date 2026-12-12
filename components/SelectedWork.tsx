@@ -145,7 +145,7 @@ export default function SelectedWork() {
     <>
     <section
       ref={sectionRef}
-      id="selected-work"
+      id="work"
       className="relative overflow-hidden bg-[#050505] pt-10 pb-10 px-5 text-[#f5f0df] md:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[1600px]">

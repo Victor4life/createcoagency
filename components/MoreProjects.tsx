@@ -68,45 +68,79 @@ export default function MoreProjects() {
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [showCursor, setShowCursor] = useState(false);
 
+
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const getHalfWidth = () => scroller.scrollWidth / 2;
+    const isDesktop = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    );
 
-    const updateProgress = () => {
-      const halfWidth = getHalfWidth();
-      if (!halfWidth) return;
+    let halfWidth = 0;
 
-      const current = scroller.scrollLeft % halfWidth;
-      setProgress(Math.min(100, (current / halfWidth) * 100));
+    const measure = () => {
+      halfWidth = scroller.scrollWidth / 2;
     };
 
-    const tween = gsap.to(scroller, {
-      scrollLeft: getHalfWidth,
-      duration: 75,
-      ease: "none",
-      repeat: -1,
-      onRepeat: () => {
-        scroller.scrollLeft = 0;
-      },
-      onUpdate: updateProgress,
+    const updateProgress = () => {
+      if (!halfWidth) return;
+
+      // Keep the scroll position within the first project sequence.
+      if (!isDesktop.matches && scroller.scrollLeft >= halfWidth) {
+        scroller.scrollLeft -= halfWidth;
+      }
+
+      const current = scroller.scrollLeft % halfWidth;
+
+      setProgress(
+        Math.min(100, Math.max(0, (current / halfWidth) * 100))
+      );
+    };
+
+    measure();
+
+    // Automatic movement on desktop only.
+    const startFlow = () => {
+      tweenRef.current?.kill();
+
+      if (!isDesktop.matches) return;
+
+      tweenRef.current = gsap.to(scroller, {
+        scrollLeft: () => halfWidth,
+        duration: 65,
+        ease: "none",
+        repeat: -1,
+        modifiers: {
+          scrollLeft: (value) => {
+            if (!halfWidth) return value;
+            return String(parseFloat(value) % halfWidth);
+          },
+        },
+        onUpdate: updateProgress,
+      });
+    };
+
+    startFlow();
+
+    scroller.addEventListener("scroll", updateProgress, {
+      passive: true,
     });
 
-    tweenRef.current = tween;
-
     const handleResize = () => {
-      tween.invalidate();
+      measure();
+      startFlow();
       updateProgress();
     };
 
-    scroller.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", handleResize);
+    isDesktop.addEventListener("change", handleResize);
 
     return () => {
-      tween.kill();
+      tweenRef.current?.kill();
       scroller.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", handleResize);
+      isDesktop.removeEventListener("change", handleResize);
     };
   }, []);
 
@@ -269,8 +303,10 @@ export default function MoreProjects() {
       <div
         ref={scrollerRef}
         onMouseEnter={() => {
-          pauseFlow();
-          setShowCursor(true);
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            pauseFlow();
+            setShowCursor(true);
+          }
         }}
         onMouseLeave={() => {
           setShowCursor(false);
@@ -280,14 +316,14 @@ export default function MoreProjects() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`relative flex gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 pb-5 md:gap-6 md:px-10 lg:px-16 ${
+        className={`relative flex gap-5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 pb-5 md:gap-6 md:px-10 lg:px-16 ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         style={{
           scrollbarWidth: "none",
           msOverflowStyle: "none",
           WebkitOverflowScrolling: "touch",
-          touchAction: "pan-x",
+          touchAction: "auto",
         }}
       >
         {renderCards()}

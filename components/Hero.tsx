@@ -36,7 +36,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="hero">
+    <section className="hero" id="home">
       {/* Background video */}
       <div className="hero-video">
         <video autoPlay muted loop playsInline>
