@@ -85,9 +85,9 @@ export default function Hero() {
 
           {/* Heading */}
           <h2 className="text-white/90 text-5xl font-medium leading-[1.08] tracking-tight md:text-5xl lg:text-6xl xl:text-[60px]">
-            WE TURN IDEAS INTO CONTENT FOR BRANDS THAT REFUSE TO BE {" "}
+            WE TURN IDEAS INTO CONTENT THAT PUT BRANDS IN THE {" "}
             <span className="font-normal italic text-[#cc5500]">
-              IGNORED
+              SPOTLIGHT.
             </span>
           </h2>
 
