@@ -92,7 +92,8 @@ export default function Hero() {
           </h2>
 
           <p className="hero-description">
-            An independent design & technology studio. We shape identities, products and immersive web experiences for founders who would rather be remembered than blend in.          </p>
+            CreateCo. is a creative agency and community built to help brands communicate through impactful content while raising a new generation of skilled, confident creatives.
+          </p>
 
           <div className="hero-actions">
             <button className="group flex items-center gap-3 rounded-full bg-[#cc5500] px-6 py-4 text-white">
