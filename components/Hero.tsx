@@ -98,7 +98,7 @@ export default function Hero() {
           <div className="hero-actions">
             <button className="group flex items-center gap-3 rounded-full bg-[#cc5500] px-6 py-4 text-white">
               <ButtonText text="Start a project" />
-              <span>↗</span>
+              <span>+</span>
             </button>
             <a href="#work" className="hero-secondary">
               <span className="play-icon">▶</span>
