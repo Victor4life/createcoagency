@@ -74,18 +74,18 @@ export default function Hero() {
 
             <div className="h-[18px] overflow-hidden">
               <div className="badge-roll-track">
-                <div className="badge-roll-item">Brands without borders</div>
+                <div className="badge-roll-item">Creative Agency</div>
                 <div className="badge-roll-item">Ideas into impact</div>
                 <div className="badge-roll-item">Creativity that moves</div>
-                <div className="badge-roll-item">Digital experiences</div>
-                <div className="badge-roll-item">Brands without borders</div>
+                <div className="badge-roll-item">Creator Community</div>
+                <div className="badge-roll-item">Stategy that works</div>
               </div>
             </div>
           </div>
 
           {/* Heading */}
           <h2 className="text-white/90 text-5xl font-medium leading-[1.08] tracking-tight md:text-5xl lg:text-6xl xl:text-[60px]">
-            WE BUILD BRANDS THAT REFUSE TO BE {" "}
+            WE TURN IDEAS INTO CONTENT FOR BRANDS THAT REFUSE TO BE {" "}
             <span className="font-normal italic text-[#cc5500]">
               IGNORED
             </span>
