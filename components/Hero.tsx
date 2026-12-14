@@ -101,7 +101,7 @@ export default function Hero() {
               <span>+</span>
             </button>
             <a href="#work" className="hero-secondary">
-              <span className="play-icon">▶</span>
+              <span className="play-icon">▶︎</span>
               Explore our work
             </a>
           </div>
